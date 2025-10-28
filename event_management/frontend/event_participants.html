@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Event-Participant Mapping</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div class="container">
+  <h1>Assign Participants to Events</h1>
+
+  <div id="notification" class="hidden"></div>
+  <div id="undo-notification" class="hidden">
+    Assignment deleted. <button onclick="undoDelete()">Undo</button>
+  </div>
+
+  <form id="mapping-form">
+    <select id="Event_ID" required>
+      <option value="">-- Select Event --</option>
+    </select>
+
+    <select id="Participant_ID" required>
+      <option value="">-- Select Participant --</option>
+    </select>
+
+    <button type="submit" id="submit-btn">Assign</button>
+    <button type="button" id="cancel-btn" style="display: none;" onclick="resetForm()">Cancel</button>
+  </form>
+
+  <h2>Event-Participant Mappings</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Event Name</th>
+        <th>Participant Name</th>
+        <th>Email</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="mapping-list"></tbody>
+  </table>
+
+  <script src="js/event_participants.js"></script>
+</div>
+</body>
+</html>

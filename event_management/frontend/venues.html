@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Venues Management</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .hidden { display: none; }
+    .success { color: green; }
+    .error { color: red; }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Search bar */
+    #searchBox {
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    /* Grid layout for form */
+    #venueForm {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px 20px;
+      margin-bottom: 20px;
+    }
+
+    #venueForm div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    #venueForm label {
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    #venueForm textarea {
+      resize: vertical;
+      min-height: 40px;
+    }
+
+    #venueForm button {
+      grid-column: span 2;
+      padding: 10px;
+      width: fit-content;
+    }
+
+    /* Table styling */
+    .scrollable-table {
+      max-height: 400px;
+      overflow-y: auto;
+      margin-top: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background-color: #4a6cf7;
+      color: white;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+
+    .action-btn {
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Venue Management</h1>
+
+    <!-- Notification + Undo -->
+    <div id="notification" class="hidden"></div>
+    <div id="undo-notification" class="hidden">
+      Venue deleted. <button onclick="undoDelete()">Undo</button>
+    </div>
+
+    <!-- SEARCH BOX -->
+    <input type="text" id="searchBox" placeholder="Search venues by name...">
+
+    <!-- FORM -->
+    <form id="venueForm">
+      <input type="hidden" id="venueId" value="">
+      <div>
+        <label for="venueName">Venue Name:</label>
+        <input type="text" id="venueName" required>
+      </div>
+      <div>
+        <label for="address">Address:</label>
+        <textarea id="address" required></textarea>
+      </div>
+      <div>
+        <label for="capacity">Capacity:</label>
+        <input type="number" id="capacity" required>
+      </div>
+      <div>
+        <label for="availabilityStatus">Availability:</label>
+        <select id="availabilityStatus">
+          <option value="1">Available</option>
+          <option value="0">Not Available</option>
+        </select>
+      </div>
+      <button type="submit">Save Venue</button>
+      <button type="button" id="cancel-btn" style="display:none;" onclick="resetForm()">Cancel</button>
+    </form>
+
+    <!-- TABLE -->
+    <h2 style="margin-top: 30px;">Venues List</h2>
+    <div class="scrollable-table">
+      <table id="venuesTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Venue Name</th>
+            <th>Address</th>
+            <th>Capacity</th>
+            <th>Availability</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/venues.js"></script>
+</body>
+</html>

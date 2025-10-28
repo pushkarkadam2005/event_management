@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Participants Management</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Search */
+    #search-input {
+      padding: 8px;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    /* Form Layout */
+    #participant-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    #participant-form input {
+      padding: 8px;
+      flex: 1 1 200px;
+    }
+
+    #participant-form button {
+      padding: 8px 14px;
+    }
+
+    /* Table Scroll */
+    .scrollable-table {
+      max-height: 400px;
+      overflow-y: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background-color: #4a6cf7;
+      color: white;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Participants Management</h1>
+
+  <!-- 🔔 Notifications -->
+  <div id="notification" class="hidden"></div>
+  <div id="undo-notification" class="hidden">
+    Participant deleted. <button onclick="undoDelete()">Undo</button>
+  </div>
+
+  <!-- 🔍 Search -->
+  <input type="text" id="search-input" placeholder="Search by name..." />
+
+  <!-- 🧾 Form -->
+  <form id="participant-form">
+    <input type="hidden" id="Participant_ID" />
+    <input type="text" id="Participant_Name" placeholder="Name" required />
+    <input type="email" id="Email" placeholder="Email" required />
+    <input type="text" id="Phone" placeholder="Phone" required />
+    <button type="submit" id="submit-btn">Add</button>
+    <button type="button" id="cancel-btn" style="display:none;" onclick="resetForm()">Cancel</button>
+  </form>
+
+  <!-- 📋 Table -->
+  <h2>Participants List</h2>
+  <div class="scrollable-table">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="participant-list"></tbody>
+    </table>
+  </div>
+</div>
+
+<script src="js/participants.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Manage Events</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+        .filter-controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+        }
+
+        input[type="checkbox"] {
+            width: 16px;
+            height: 16px;
+        }
+
+        .scrollable-table {
+            max-height: 600px;
+            overflow-y: auto;
+            margin-top: 10px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            position: sticky;
+            top: 0;
+            background-color: #4a6cf7;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Event Management System</h1>
+
+        <div id="notification" class="hidden"></div>
+        <div id="undo-notification" class="hidden">
+            Event deleted. <button onclick="undoDelete()">Undo</button>
+        </div>
+
+        <!-- Filter Controls -->
+        <div class="filter-controls">
+            <input type="text" id="searchInput" placeholder="Search by event name..." style="padding: 8px; width: 200px;">
+            <select id="sortSelect" style="padding: 8px;">
+                <option value="">Sort by Date</option>
+                <option value="asc">Start Date ↑</option>
+                <option value="desc">Start Date ↓</option>
+            </select>
+            <label class="checkbox-label">
+                <input type="checkbox" id="upcomingToggle" />
+                Upcoming Only
+            </label>
+            <button onclick="fetchEvents()">Apply Filters</button>
+        </div>
+
+        <!-- Form to add or update event -->
+        <form id="event-form">
+            <input type="hidden" id="Event_ID" />
+            <input type="text" id="Event_Name" placeholder="Event Name" required />
+            <input type="date" id="Event_Date" required />
+            <input type="date" id="End_Date" required />
+            <input type="number" id="Venue_ID" placeholder="Venue ID" />
+            <input type="number" id="Organizer_ID" placeholder="Organizer ID" />
+            <input type="number" id="Budget" placeholder="Budget" />
+            <button type="submit" id="submit-btn">Add Event</button>
+            <button type="button" id="cancel-btn" style="display:none;" onclick="resetForm()">Cancel</button>
+        </form>
+
+        <h2>Event List</h2>
+        <div class="scrollable-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Start Date</th>
+                        <th>End Date</th>
+                        <th>Venue ID</th>
+                        <th>Organizer ID</th>
+                        <th>Budget</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="event-list"></tbody>
+            </table>
+        </div>
+
+        <script src="js/events.js"></script>
+    </div>
+</body>
+</html>

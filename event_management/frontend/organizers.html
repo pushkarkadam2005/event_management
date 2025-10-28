@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Organizers Management</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+    }
+
+    input[type="text"] {
+      padding: 8px;
+    }
+
+    #organizerForm {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    #organizerForm input {
+      padding: 8px;
+      flex: 1 1 200px;
+    }
+
+    #organizerForm button {
+      padding: 8px 14px;
+    }
+
+    .scrollable-table {
+      max-height: 400px;
+      overflow-y: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      position: sticky;
+      top: 0;
+      background-color: #4a6cf7;
+      color: white;
+    }
+
+    th, td {
+      padding: 10px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    tr:hover {
+      background-color: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Organizer Management</h1>
+
+    <!-- 🔍 Search + Filter -->
+    <div class="filter-controls">
+      <input type="text" id="searchInput" placeholder="Search by name or contact..." oninput="fetchOrganizers()" />
+      <label class="checkbox-label">
+        <input type="checkbox" id="activeOnlyToggle" onchange="fetchOrganizers()" />
+        Show only active organizers
+      </label>
+    </div>
+
+    <!-- 🔔 Notification -->
+    <div id="notification" class="hidden"></div>
+
+    <!-- 📝 Form -->
+    <form id="organizerForm">
+      <input type="hidden" id="Organizer_ID" />
+      <input type="text" id="Organizer_Name" placeholder="Organizer Name" required />
+      <input type="text" id="Contact_Info" placeholder="Contact Info (Email / Phone)" required />
+      <button type="submit" id="submit-btn">Add Organizer</button>
+      <button type="button" id="cancel-btn" style="display: none;" onclick="resetForm()">Cancel</button>
+    </form>
+
+    <!-- 📋 Organizer List -->
+    <h2>Organizer List</h2>
+    <div class="scrollable-table">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Contact Info</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="organizer-list"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script src="js/organizers.js"></script>
+</body>
+</html>
